@@ -1,0 +1,43 @@
+# Reference commitment portfolio with four layers.
+
+layers:
+  - id: bedrock
+    description: 3-year all-upfront commit on the stable always-on baseline.
+    commit_horizon: 3y
+    target_coverage: 0.25
+
+  - id: foundation
+    description: 1-year commit on the stable annual baseline.
+    commit_horizon: 1y
+    target_coverage: 0.40
+
+  - id: elastic
+    description: Spot / preemptible / serverless — no commit.
+    commit_horizon: 0s
+    target_coverage: 0.0
+
+  - id: experimental
+    description: Unknown demand — no commit.
+    commit_horizon: 0s
+    target_coverage: 0.0
+
+# What we already own. The recommendations subtract these from the
+# target coverage.
+current_commits:
+  - layer_id: foundation
+    committed_hourly_usd: 1.50
+    description: Existing 1-year savings plan from Q3 2025.
+
+# Workloads we don't want in the baseline math. Common: dev environments,
+# perf-test infrastructure, restore environments, anything ephemeral.
+exclude_dimensions:
+  - { environment: dev }
+  - { environment: perf }
+  - { lifecycle: ephemeral }
+
+# Discount assumptions. Tune to your cloud provider + contract.
+layer_discounts:
+  bedrock: 0.55
+  foundation: 0.30
+  elastic: 0.0
+  experimental: 0.0

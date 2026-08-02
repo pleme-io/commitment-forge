@@ -1,0 +1,42 @@
+# commitment-forge — reference portfolio (illustrative).
+#
+# Real org overlays plug in real current_commits + discounts negotiated
+# in their contracts. This file shows the SHAPE.
+
+layers:
+  - id: bedrock
+    description: 3-year, max-discount commitment. Use only for spend that
+      will exist in 3 years' time. Maps to AWS Compute Savings Plan
+      3-year all-upfront, GCP CUD 3-year, Azure RI 3-year.
+    commit_horizon: 3y
+    target_coverage: 0.25
+
+  - id: foundation
+    description: 1-year commitment on stable annual baseline. The bulk
+      of committable spend usually lands here.
+    commit_horizon: 1y
+    target_coverage: 0.40
+
+  - id: elastic
+    description: Spot / preemptible / serverless / on-demand surge.
+      No commitment; flexibility-for-price tradeoff.
+    commit_horizon: 0s
+    target_coverage: 0.0
+
+  - id: experimental
+    description: Unknown demand. On-demand. Dies if not validated.
+    commit_horizon: 0s
+    target_coverage: 0.0
+
+current_commits: []
+
+exclude_dimensions:
+  - { environment: dev }
+  - { environment: perf }
+  - { lifecycle: ephemeral }
+
+layer_discounts:
+  bedrock: 0.55
+  foundation: 0.30
+  elastic: 0.0
+  experimental: 0.0
